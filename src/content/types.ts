@@ -250,3 +250,31 @@ export type LegalUi = {
   legalNavLabel: string; // aria-label del nav documenti legali
   newTabLabel: string; // sr-only per link esterni: "si apre in una nuova scheda"
 };
+
+/* ---------- cookie.ts (banner consenso + dialog preferenze) ---------- */
+
+export type CookieCategory = {
+  id: "necessary" | "analytics" | "marketing";
+  title: string;
+  description: string;
+  /** Le necessarie sono sempre attive e non disattivabili. */
+  locked: boolean;
+};
+
+export type CookieBannerContent = {
+  title: string;
+  description: string;
+  acceptAllLabel: string;
+  rejectAllLabel: string;
+  manageLabel: string;
+  policyLinkLabel: string;
+  policyLinkHref: "/cookie";
+};
+
+export type CookieSettingsContent = {
+  title: string;
+  description: string;
+  saveLabel: string;
+  cancelLabel: string;
+  categories: CookieCategory[];
+};

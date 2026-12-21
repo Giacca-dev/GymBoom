@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUp, ExternalLink, Mail, MapPin, Phone } from "lucide-react";
 
+import { CookieSettingsTrigger } from "@/components/cookie/CookieSettingsTrigger";
 import { Logo } from "@/components/layout/Logo";
 import { NewsletterForm } from "@/components/layout/NewsletterForm";
 import { socialIcons } from "@/components/sections/social-icons";
@@ -160,6 +161,9 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <CookieSettingsTrigger label="Gestione cookie" />
+              </li>
             </ul>
             <a
               href="#home"
