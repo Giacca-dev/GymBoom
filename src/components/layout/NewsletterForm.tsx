@@ -5,6 +5,7 @@ import { ArrowRight, CircleCheck } from "lucide-react";
 
 import { pressableGlow } from "@/components/ui/motion/interactions";
 import type { NewsletterContent } from "@/content/types";
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 type NewsletterFormProps = {
@@ -27,6 +28,7 @@ export function NewsletterForm({ content }: NewsletterFormProps) {
     const form = event.currentTarget;
     const email = new FormData(form).get("email");
     if (typeof email !== "string" || email.trim() === "") return;
+    trackEvent("sign_up", { method: "newsletter", position: "footer" });
     setSubmittedEmail(email.trim());
     form.reset();
   }

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Mail, Phone } from "lucide-react";
 
+import { TrackedLink } from "@/components/analytics/TrackedLink";
 import { Logo } from "@/components/layout/Logo";
 import { pressable, pressableGlow } from "@/components/ui/motion/interactions";
 import { footer } from "@/content/footer";
@@ -204,7 +205,9 @@ export function LegalPage({ page }: { page: LegalPageContent }) {
               </h2>
               <p className="mt-4 leading-relaxed text-muted-dark">{legalUi.contactText}</p>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <a
+                <TrackedLink
+                  event="gb_email_click"
+                  params={{ position: "legal", link_text: site.email }}
                   href={`mailto:${site.email}`}
                   className={cn(
                     "inline-flex h-12 items-center justify-center gap-2 rounded-full bg-boom px-6 text-sm font-semibold text-ink hover:bg-boom-600",
@@ -213,8 +216,10 @@ export function LegalPage({ page }: { page: LegalPageContent }) {
                 >
                   <Mail aria-hidden="true" className="size-4" />
                   {site.email}
-                </a>
-                <a
+                </TrackedLink>
+                <TrackedLink
+                  event="gb_phone_click"
+                  params={{ position: "legal", link_text: site.phone }}
                   href={site.phoneHref}
                   className={cn(
                     "inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/25 px-6 text-sm font-semibold hover:border-boom hover:text-boom",
@@ -223,7 +228,7 @@ export function LegalPage({ page }: { page: LegalPageContent }) {
                 >
                   <Phone aria-hidden="true" className="size-4" />
                   {site.phone}
-                </a>
+                </TrackedLink>
               </div>
             </aside>
           </article>

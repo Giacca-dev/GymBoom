@@ -1,3 +1,4 @@
+import { TrackedLink } from "@/components/analytics/TrackedLink";
 import { pressableGlow } from "@/components/ui/motion/interactions";
 import { nav, ui } from "@/content/site";
 import { cn } from "@/lib/utils";
@@ -26,7 +27,9 @@ export function Header() {
           <NavLinks items={nav} label={ui.primaryNav} />
 
           <div className="flex items-center gap-2 sm:gap-3">
-            <a
+            <TrackedLink
+              event="select_content"
+              params={{ content_type: "cta", item_id: ui.joinCta.label, position: "header" }}
               href={ui.joinCta.href}
               className={cn(
                 "hidden h-11 items-center rounded-full bg-boom px-6 text-sm font-semibold text-ink hover:bg-boom-600 sm:inline-flex",
@@ -34,7 +37,7 @@ export function Header() {
               )}
             >
               {ui.joinCta.label}
-            </a>
+            </TrackedLink>
             <MobileNav />
           </div>
         </div>

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowUpRightIcon, CheckIcon } from "lucide-react";
 import { intro } from "@/content/intro";
+import { TrackedLink } from "@/components/analytics/TrackedLink";
 import { Spark } from "@/components/layout/Logo";
 import {
   Reveal,
@@ -99,7 +100,9 @@ export function Intro() {
           </ul>
 
           <RevealItem className="mt-10 flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-8">
-            <a
+            <TrackedLink
+              event="select_content"
+              params={{ content_type: "cta", item_id: intro.link.label, position: "intro" }}
               href={intro.link.href}
               className={cn(
                 "group inline-flex h-12 items-center gap-2 rounded-full bg-ink px-7 text-sm font-semibold text-white hover:bg-boom hover:text-ink",
@@ -111,7 +114,7 @@ export function Intro() {
                 aria-hidden="true"
                 className="size-4 transition-transform duration-300 ease-boom motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
               />
-            </a>
+            </TrackedLink>
             <VideoModal
               variant="inline"
               videoId={intro.videoId}

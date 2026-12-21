@@ -31,6 +31,7 @@ import type { HeroSlide, UiLabels } from "@/content/types";
 import { pressable, pressableGlow } from "@/components/ui/motion/interactions";
 import { EXIT_EASE, MOTION_EASE } from "@/components/ui/motion/tokens";
 import { Scene3D } from "@/components/three/Scene3D";
+import { trackSelectContent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 /** Secondi di permanenza di ogni slide in autoplay. */
@@ -336,6 +337,12 @@ export function HeroSlider({ slides, labels }: HeroSliderProps) {
                     >
                       <a
                         href={item.primaryCta.href}
+                        onClick={() =>
+                          trackSelectContent("cta", item.primaryCta.label, {
+                            position: "hero",
+                            slide: index + 1,
+                          })
+                        }
                         className={cn(
                           "inline-flex h-13 w-full items-center justify-center rounded-full bg-boom px-8 text-base font-semibold text-ink hover:bg-boom-600 sm:w-auto",
                           pressableGlow,
@@ -345,6 +352,12 @@ export function HeroSlider({ slides, labels }: HeroSliderProps) {
                       </a>
                       <a
                         href={item.secondaryCta.href}
+                        onClick={() =>
+                          trackSelectContent("cta", item.secondaryCta.label, {
+                            position: "hero",
+                            slide: index + 1,
+                          })
+                        }
                         className={cn(
                           "inline-flex h-13 w-full items-center justify-center rounded-full border border-white/70 px-8 text-base font-semibold text-white hover:bg-white hover:text-ink sm:w-auto",
                           pressable,
@@ -412,7 +425,10 @@ export function HeroSlider({ slides, labels }: HeroSliderProps) {
                   <button
                     key={item.id}
                     type="button"
-                    onClick={() => scrollTo(index)}
+                    onClick={() => {
+                      scrollTo(index);
+                      trackSelectContent("hero_slider", `slide_${index + 1}`);
+                    }}
                     aria-label={`${labels.goToSlide} ${index + 1}`}
                     aria-current={isActive ? "true" : undefined}
                     className="group/bar grid h-11 w-9 place-items-center sm:w-12 lg:w-16"
@@ -445,7 +461,10 @@ export function HeroSlider({ slides, labels }: HeroSliderProps) {
             {autoplay && (
               <button
                 type="button"
-                onClick={() => setUserPaused((paused) => !paused)}
+                onClick={() => {
+                  setUserPaused((paused) => !paused);
+                  trackSelectContent("hero_slider", userPaused ? "play" : "pause");
+                }}
                 aria-label={userPaused ? labels.playSlider : labels.pauseSlider}
                 className={cn(controlClass, "animate-in fade-in zoom-in-90 duration-300")}
               >
@@ -461,10 +480,26 @@ export function HeroSlider({ slides, labels }: HeroSliderProps) {
                 </span>
               </button>
             )}
-            <button type="button" onClick={scrollPrev} aria-label={labels.prevSlide} className={controlClass}>
+            <button
+              type="button"
+              onClick={() => {
+                scrollPrev();
+                trackSelectContent("hero_slider", "prev");
+              }}
+              aria-label={labels.prevSlide}
+              className={controlClass}
+            >
               <ArrowLeftIcon aria-hidden="true" className="size-5" />
             </button>
-            <button type="button" onClick={scrollNext} aria-label={labels.nextSlide} className={controlClass}>
+            <button
+              type="button"
+              onClick={() => {
+                scrollNext();
+                trackSelectContent("hero_slider", "next");
+              }}
+              aria-label={labels.nextSlide}
+              className={controlClass}
+            >
               <ArrowRightIcon aria-hidden="true" className="size-5" />
             </button>
           </div>

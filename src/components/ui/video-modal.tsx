@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import { PlayIcon, XIcon } from "lucide-react";
 import { ui } from "@/content/site";
+import { trackEvent } from "@/lib/analytics";
 import {
   Dialog,
   DialogClose,
@@ -30,8 +31,20 @@ export function VideoModal({ videoId, title, label, variant = "inline", classNam
   const [open, setOpen] = useState(false);
   const src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`;
 
+  function handleOpenChange(next: boolean) {
+    // L'iframe parte in autoplay=1: l'apertura del modale equivale al play del video.
+    if (next) {
+      trackEvent("video_start", {
+        video_title: title,
+        video_provider: "youtube",
+        video_position: variant === "overlay" ? "media_section" : "intro_section",
+      });
+    }
+    setOpen(next);
+  }
+
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       {variant === "inline" ? (
         <DialogTrigger
           className={cn(

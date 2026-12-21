@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { pressableGlow } from "@/components/ui/motion/interactions";
+import { trackSelectContent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import { pinActiveSection, useActiveSection } from "./active-section";
 import { Logo } from "./Logo";
@@ -37,6 +38,11 @@ export function MobileNav() {
     setOpen(false);
   }
 
+  function handleOpenChange(next: boolean) {
+    if (next) trackSelectContent("utility", "mobile_menu_open");
+    setOpen(next);
+  }
+
   function handleOpenChangeComplete(isOpen: boolean) {
     const hash = pendingHash.current;
     if (isOpen || !hash) return;
@@ -55,7 +61,7 @@ export function MobileNav() {
   }
 
   return (
-    <Sheet open={open} onOpenChange={setOpen} onOpenChangeComplete={handleOpenChangeComplete}>
+    <Sheet open={open} onOpenChange={handleOpenChange} onOpenChangeComplete={handleOpenChangeComplete}>
       <SheetTrigger
         aria-label={ui.openMenu}
         render={
@@ -106,7 +112,10 @@ export function MobileNav() {
                   <a
                     href={item.href}
                     aria-current={current ? "location" : undefined}
-                    onClick={(event) => handleNavigate(event, item.href)}
+                    onClick={(event) => {
+                      handleNavigate(event, item.href);
+                      trackSelectContent("nav", item.label, { position: "mobile_menu" });
+                    }}
                     className={cn(
                       "group flex items-baseline gap-4 py-3 font-display text-4xl tracking-wide uppercase transition-colors duration-200 hover:text-boom",
                       current && "text-boom",
@@ -129,7 +138,10 @@ export function MobileNav() {
         >
           <a
             href={ui.joinCta.href}
-            onClick={(event) => handleNavigate(event, ui.joinCta.href)}
+            onClick={(event) => {
+              handleNavigate(event, ui.joinCta.href);
+              trackSelectContent("cta", ui.joinCta.label, { position: "mobile_menu" });
+            }}
             className={cn(
               "flex h-12 w-full items-center justify-center rounded-full bg-boom px-6 text-base font-semibold text-ink hover:bg-boom-600",
               pressableGlow,

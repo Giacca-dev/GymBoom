@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUp, ExternalLink, Mail, MapPin, Phone } from "lucide-react";
 
+import { TrackedLink } from "@/components/analytics/TrackedLink";
 import { CookieSettingsTrigger } from "@/components/cookie/CookieSettingsTrigger";
 import { Logo } from "@/components/layout/Logo";
 import { NewsletterForm } from "@/components/layout/NewsletterForm";
@@ -56,7 +57,9 @@ export function Footer() {
                 const Icon = socialIcons[social.platform];
                 return (
                   <li key={social.platform}>
-                    <a
+                    <TrackedLink
+                      event="select_content"
+                      params={{ content_type: "social", item_id: social.platform, position: "footer" }}
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -67,7 +70,7 @@ export function Footer() {
                       )}
                     >
                       <Icon className="size-5" />
-                    </a>
+                    </TrackedLink>
                   </li>
                 );
               })}
@@ -89,15 +92,25 @@ export function Footer() {
                 </li>
                 <li className="flex gap-3">
                   <Phone aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-boom" />
-                  <a href={site.phoneHref} className={linkClass}>
+                  <TrackedLink
+                    event="gb_phone_click"
+                    params={{ position: "footer", link_text: site.phone }}
+                    href={site.phoneHref}
+                    className={linkClass}
+                  >
                     {site.phone}
-                  </a>
+                  </TrackedLink>
                 </li>
                 <li className="flex gap-3">
                   <Mail aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-boom" />
-                  <a href={`mailto:${site.email}`} className={`${linkClass} break-all`}>
+                  <TrackedLink
+                    event="gb_email_click"
+                    params={{ position: "footer", link_text: site.email }}
+                    href={`mailto:${site.email}`}
+                    className={`${linkClass} break-all`}
+                  >
                     {site.email}
-                  </a>
+                  </TrackedLink>
                 </li>
               </ul>
             </address>
@@ -125,14 +138,21 @@ export function Footer() {
               <ul className="grid grid-cols-2 gap-x-4 gap-y-2.5">
                 {nav.map((item) => (
                   <li key={item.href}>
-                    <a href={item.href} className={linkClass}>
+                    <TrackedLink
+                      event="select_content"
+                      params={{ content_type: "nav", item_id: item.label, position: "footer" }}
+                      href={item.href}
+                      className={linkClass}
+                    >
                       {item.label}
-                    </a>
+                    </TrackedLink>
                   </li>
                 ))}
               </ul>
             </nav>
-            <a
+            <TrackedLink
+              event="gb_maps_click"
+              params={{ position: "footer" }}
               href={site.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -143,7 +163,7 @@ export function Footer() {
             >
               {footer.mapLabel}
               <ExternalLink aria-hidden="true" className="size-4" />
-            </a>
+            </TrackedLink>
           </RevealItem>
         </RevealGroup>
 

@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { hoverLift, pressableGlow } from "@/components/ui/motion/interactions";
 import { Tilt } from "@/components/ui/motion/tilt";
 import { Tabs, TabsContent, TabsIndicator, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { trackSelectContent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 export type ProgramTabItem = Omit<Program, "price" | "originalPrice"> & {
@@ -35,6 +36,9 @@ export function ProgramsTabs({ items, labels }: ProgramsTabsProps) {
 
   /** Su mobile la lista scorre: porta al centro la tab scelta, così si vedono anche le vicine. */
   function handleValueChange(value: unknown) {
+    const selected = items.find((item) => item.id === String(value));
+    trackSelectContent("program_tab", selected?.name ?? String(value));
+
     const scroller = scrollerRef.current;
     if (!scroller || scroller.scrollWidth <= scroller.clientWidth) return;
     const tab = scroller.querySelector<HTMLElement>(`[data-tab-value="${CSS.escape(String(value))}"]`);
@@ -150,6 +154,12 @@ export function ProgramsTabs({ items, labels }: ProgramsTabsProps) {
 
               <a
                 href={labels.cta.href}
+                onClick={() =>
+                  trackSelectContent("cta", labels.cta.label, {
+                    position: "programs",
+                    program: item.name,
+                  })
+                }
                 className={cn(
                   "group/cta mt-8 inline-flex [transform:translateZ(36px)] h-12 w-full items-center justify-center gap-2 rounded-full bg-boom px-7 text-sm font-bold tracking-wider text-ink uppercase hover:bg-boom-600 sm:w-fit",
                   pressableGlow,

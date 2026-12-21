@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { motion } from "motion/react";
 
 import type { NavItem } from "@/content/types";
+import { trackSelectContent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 import { pinActiveSection, useActiveSection } from "./active-section";
@@ -33,7 +34,10 @@ export function NavLinks({ items, label }: NavLinksProps) {
               <a
                 href={item.href}
                 aria-current={current ? "location" : undefined}
-                onClick={() => pinActiveSection(item.href)}
+                onClick={() => {
+                  pinActiveSection(item.href);
+                  trackSelectContent("nav", item.label, { position: "header" });
+                }}
                 className={cn(
                   "relative inline-block py-2 text-sm font-medium transition-colors duration-200 hover:text-white focus-visible:text-white",
                   current

@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { TrackedLink } from "@/components/analytics/TrackedLink";
 import { RatingStars, countFormat, ratingFormat } from "@/components/sections/rating-stars";
 import { socialIcons } from "@/components/sections/social-icons";
 import {
@@ -73,7 +74,13 @@ export function Trainers() {
                             className="transition-[translate] duration-300 ease-boom pointer-fine:motion-safe:translate-y-2 pointer-fine:group-focus-within:translate-y-0 pointer-fine:group-hover:translate-y-0"
                             style={{ transitionDelay: `${index * 30}ms` }}
                           >
-                            <a
+                            <TrackedLink
+                              event="select_content"
+                              params={{
+                                content_type: "social",
+                                item_id: social.platform,
+                                position: `trainer_${trainer.name}`,
+                              }}
                               href={social.href}
                               target="_blank"
                               rel="noopener noreferrer"
@@ -84,7 +91,7 @@ export function Trainers() {
                               )}
                             >
                               <Icon className="size-5" />
-                            </a>
+                            </TrackedLink>
                           </li>
                         );
                       })}
