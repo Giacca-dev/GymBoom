@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowUp, ExternalLink, Mail, MapPin, Phone } from "lucide-react";
 
 import { Logo } from "@/components/layout/Logo";
@@ -154,9 +155,9 @@ export function Footer() {
             <ul className="flex flex-wrap gap-x-6 gap-y-2">
               {footer.legalLinks.map((link) => (
                 <li key={link.label}>
-                  <a href={link.href} className={linkClass}>
+                  <Link href={link.href} className={linkClass}>
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
