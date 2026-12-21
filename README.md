@@ -61,6 +61,18 @@ Testi, immagini, programmi, trainer, FAQ e orari stanno in [src/content/](src/co
 
 Palette scura con accento arancio ("boom"), titoli display maiuscoli, animazioni di reveal. Token e utility personalizzate sono in `src/app/globals.css`; dettagli in [docs/design-spec.md](docs/design-spec.md) e [docs/build-notes.md](docs/build-notes.md).
 
+## Deploy su GitHub Pages
+
+Il deploy è automatico: a ogni push su `main` la GitHub Action [.github/workflows/deploy.yml](.github/workflows/deploy.yml) compila il sito e lo pubblica su <https://giacca-dev.github.io/GymBoom/>.
+
+Impostazione una tantum: nel repository vai su **Settings → Pages** e in **Source** scegli **GitHub Actions**.
+
+Con `GITHUB_PAGES=true` (impostato dalla Action) [next.config.ts](next.config.ts) attiva l'export statico in `out/`, il base path `/GymBoom` e `images.unoptimized`, e disattiva `cacheComponents`, che non è compatibile con `output: "export"`. Per provarlo in locale:
+
+```bash
+GITHUB_PAGES=true npm run build   # PowerShell: $env:GITHUB_PAGES="true"; npm run build
+```
+
 ## Note
 
 - Il sito di riferimento è stato usato solo come ispirazione strutturale: testi, immagini, loghi e codice sono originali.
