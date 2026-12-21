@@ -1,0 +1,296 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ------------------------------------------------------------------
+ * GymBoom design tokens (vedi docs/design-spec.md)
+ * ------------------------------------------------------------------ */
+@theme {
+  /* Brand */
+  --color-ink: #0b0b0d;
+  --color-ink-2: #141418;
+  --color-ink-3: #1e1e24;
+  --color-chalk: #f4f1ec;
+  --color-chalk-2: #e8e3da;
+  --color-boom: #38b6f5; /* azzurro, come gli attrezzi 3D (SKY.base) */
+  --color-boom-600: #1e9fe0;
+  --color-boom-ink: #0a6fa8; /* azzurro scuro per testo su chiaro (contrasto AA su chalk) */
+  --color-muted-dark: #a1a1aa;
+  --color-muted-ink: #55555e;
+
+  /* Ombre */
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.06), 0 12px 32px -12px rgb(0 0 0 / 0.25);
+  --shadow-glow: 0 10px 40px -10px rgb(56 182 245 / 0.55);
+  /* Hover delle card (lift): più profonda di shadow-card */
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.06), 0 24px 48px -16px rgb(0 0 0 / 0.32);
+
+  /* Easing (vedi docs/design-spec.md §4) */
+  --ease-boom: cubic-bezier(0.22, 1, 0.36, 1); /* arrivi: parte deciso e decelera */
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1); /* uscite: accelera mentre sparisce */
+  --ease-drift: cubic-bezier(0.25, 0.1, 0.25, 1); /* movimenti lenti e continui (ken-burns) */
+
+  /* Animazioni one-shot in CSS: partono anche prima dell'idratazione (hero, header, menu) */
+  --animate-rise: rise 0.9s var(--ease-boom) both;
+  --animate-draw: draw 0.7s var(--ease-boom) both;
+  --animate-ring: ring 0.7s var(--ease-boom);
+
+  /* Parola che sale da una maschera (usata dentro .reveal-mask) */
+  @keyframes rise {
+    from {
+      transform: translateY(118%);
+      opacity: 0;
+    }
+    35% {
+      opacity: 1;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  /* Trattino che si disegna da sinistra (eyebrow) */
+  @keyframes draw {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  /* Squillo dell'icona telefono */
+  @keyframes ring {
+    0%,
+    100% {
+      rotate: 0deg;
+    }
+    15% {
+      rotate: -14deg;
+    }
+    30% {
+      rotate: 11deg;
+    }
+    45% {
+      rotate: -7deg;
+    }
+    60% {
+      rotate: 4deg;
+    }
+    75% {
+      rotate: -2deg;
+    }
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bebas), "Arial Narrow", Impact, sans-serif;
+  --font-heading: var(--font-display);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Token semantici shadcn mappati sul brand (tema chiaro di default) */
+:root {
+  --radius: 0.75rem;
+  --background: #f4f1ec;
+  --foreground: #0b0b0d;
+  --card: #ffffff;
+  --card-foreground: #0b0b0d;
+  --popover: #ffffff;
+  --popover-foreground: #0b0b0d;
+  --primary: #38b6f5;
+  --primary-foreground: #0b0b0d;
+  --secondary: #e8e3da;
+  --secondary-foreground: #0b0b0d;
+  --muted: #e8e3da;
+  --muted-foreground: #55555e;
+  --accent: #e8e3da;
+  --accent-foreground: #0b0b0d;
+  --destructive: #dc2626;
+  --border: #e8e3da;
+  --input: #d9d3c8;
+  --ring: #38b6f5;
+}
+
+/* Sezioni scure: aggiungere la classe .dark al contenitore */
+.dark {
+  --background: #0b0b0d;
+  --foreground: #ffffff;
+  --card: #141418;
+  --card-foreground: #ffffff;
+  --popover: #141418;
+  --popover-foreground: #ffffff;
+  --primary: #38b6f5;
+  --primary-foreground: #0b0b0d;
+  --secondary: #1e1e24;
+  --secondary-foreground: #ffffff;
+  --muted: #1e1e24;
+  --muted-foreground: #a1a1aa;
+  --accent: #1e1e24;
+  --accent-foreground: #ffffff;
+  --border: rgb(255 255 255 / 0.1);
+  --input: rgb(255 255 255 / 0.15);
+  --ring: #38b6f5;
+}
+
+/* ------------------------------------------------------------------
+ * Utility tipografiche e di layout
+ * ------------------------------------------------------------------ */
+@utility container-gb {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility section-y {
+  padding-block: 5rem;
+  @media (width >= 48rem) {
+    padding-block: 7rem;
+  }
+  @media (width >= 64rem) {
+    padding-block: 8rem;
+  }
+}
+
+@utility text-display-xl {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 9vw, 8.5rem);
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+@utility text-display-lg {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 5.5vw, 5rem);
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+@utility text-display-md {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* Eyebrow: label maiuscola con trattino accento. Su sfondo chiaro usare anche text-boom-ink. */
+@utility eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-boom);
+  &::before {
+    content: "";
+    width: 1.5rem;
+    height: 2px;
+    background: currentColor;
+  }
+}
+
+/* Numeri decorativi in outline */
+@utility text-outline {
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.5px currentColor;
+}
+
+/*
+ * Maschera per il testo che "sale" (una parola per maschera).
+ * Il padding lascia spazio ad accenti e discendenti; il margine negativo lo
+ * compensa, così la riga resta alta esattamente come il testo normale.
+ */
+@utility reveal-mask {
+  display: inline-block;
+  vertical-align: top;
+  overflow: clip;
+  padding-block: 0.14em 0.1em;
+  margin-block: -0.14em -0.1em;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply scroll-smooth font-sans;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  /* A capo più equilibrati: titoli bilanciati, niente parole orfane nei testi brevi */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p,
+  li,
+  dd,
+  figcaption,
+  blockquote {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-boom);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-boom);
+    color: var(--color-ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  /* Base UI avvisa se un pannello Accordion ha sia transition sia animation:
+     il pannello usa solo le keyframes, quindi azzeriamo la transition. */
+  [data-slot="accordion-content"] {
+    transition-duration: 0s !important;
+  }
+}
