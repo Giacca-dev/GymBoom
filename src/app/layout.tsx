@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Bebas_Neue, Inter } from "next/font/google";
 import { GoogleTagManager } from "@next/third-parties/google";
 import { ConsentProvider } from "@/components/cookie/ConsentProvider";
@@ -46,16 +47,21 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="it" className={`${inter.variable} ${bebas.variable} h-full`}>
-      <head>
+      <body className="min-h-full flex flex-col">
         {/*
          * Consent Mode v2: default "denied" per tutti i segnali PRIMA che GTM
-         * carica qualsiasi tag. Se l'utente ha già scelto, lo script inline
-         * riapplica subito il consenso salvato (nessun flash di tag non consensiti).
-         * Deve stare in <head> prima di GoogleTagManager.
+         * carica qualsiasi tag. `beforeInteractive` fa iniettare lo script da
+         * Next nell'HTML iniziale dentro <head>, eseguito prima di qualsiasi
+         * modulo Next — GTM (@next/third-parties) carica in afterInteractive,
+         * quindi il consenso è sempre impostato per primo.
+         * NOTA: niente <head> manuale in questo layout — non è supportato in
+         * App Router e può rompere l'idratazione (e con essa il caricamento GTM).
          */}
-        <script dangerouslySetInnerHTML={{ __html: CONSENT_INLINE_SCRIPT }} />
-      </head>
-      <body className="min-h-full flex flex-col">
+        <Script
+          id="gb-consent-default"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{ __html: CONSENT_INLINE_SCRIPT }}
+        />
         {GTM_ID && <GoogleTagManager gtmId={GTM_ID} />}
         {/* Senza JS i blocchi Reveal resterebbero nello stato iniziale nascosto */}
         <noscript>
