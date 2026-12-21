@@ -21,7 +21,7 @@ export const privacyPage: LegalPageContent = {
   metaTitle: "Privacy policy — GymBoom",
   metaDescription:
     "Come GymBoom tratta i dati personali di chi visita il sito, chiede informazioni o si iscrive alla newsletter, ai sensi del Regolamento UE 2016/679 (GDPR).",
-  updatedAt: "17 dicembre 2026",
+  updatedAt: "21 dicembre 2026",
   intro:
     "Questa informativa spiega quali dati personali raccogliamo attraverso il sito, perché lo facciamo, per quanto tempo li conserviamo e quali diritti puoi esercitare. È resa ai sensi degli articoli 13 e 14 del Regolamento UE 2016/679 (GDPR) e del D.Lgs. 196/2003 (Codice Privacy).",
   sections: [
@@ -106,6 +106,7 @@ export const privacyPage: LegalPageContent = {
           type: "list",
           items: [
             "fornitore di hosting e infrastruttura del sito;",
+            "Google Ireland Ltd., per gli strumenti di analisi gestiti tramite Google Tag Manager;",
             "piattaforma di invio della newsletter;",
             "gestionale per iscrizioni, presenze e pagamenti;",
             "commercialista e consulenti per gli adempimenti di legge.",
@@ -160,7 +161,7 @@ export const privacyPage: LegalPageContent = {
       blocks: [
         {
           type: "p",
-          text: "Questo sito non usa cookie di profilazione né strumenti di analisi del traffico. Trovi tutti i dettagli nella cookie policy.",
+          text: "Questo sito usa Google Tag Manager (Google Ireland Ltd.) per gestire gli strumenti di analisi del traffico e misurazione. Quali cookie vengano installati dipende dagli strumenti attivati: quelli non tecnici richiedono il tuo consenso. Trovi tutti i dettagli nella cookie policy.",
         },
         { type: "links", items: [{ label: "Leggi la cookie policy", href: "/cookie" }] },
       ],
@@ -184,10 +185,10 @@ export const cookiePage: LegalPageContent = {
   title: "Cookie policy",
   metaTitle: "Cookie policy — GymBoom",
   metaDescription:
-    "Quali cookie e strumenti di tracciamento usa il sito GymBoom: nessun cookie di profilazione, nessun analytics, contenuti di terze parti caricati solo su tua richiesta.",
-  updatedAt: "17 dicembre 2026",
+    "Quali cookie e strumenti di tracciamento usa il sito GymBoom: strumenti di analisi gestiti tramite Google Tag Manager e contenuti di terze parti caricati solo su tua richiesta.",
+  updatedAt: "21 dicembre 2026",
   intro:
-    "In breve: il sito GymBoom non usa cookie di profilazione, non usa strumenti di analisi del traffico e non ti traccia per scopi pubblicitari. Per questo non ti mostriamo un banner di consenso. Qui sotto trovi i dettagli, compreso cosa succede quando guardi un video.",
+    "In breve: il sito GymBoom usa Google Tag Manager (Google Ireland Ltd.) per gestire gli strumenti di analisi del traffico e misurazione. Quali cookie vengano salvati nel tuo browser dipende dagli strumenti attivati nel contenitore: quelli non tecnici (analisi, marketing) possono essere attivati solo dopo il tuo consenso. Qui sotto trovi i dettagli, compreso cosa succede quando guardi un video.",
   sections: [
     {
       id: "cosa-sono",
@@ -216,6 +217,13 @@ export const cookiePage: LegalPageContent = {
               "Non richiesto",
             ],
             [
+              "Analisi e misurazione",
+              "Google Tag Manager (Google Ireland Ltd.)",
+              "Contenitore che gestisce gli strumenti di analisi del traffico e misurazione configurati da GymBoom (es. statistiche sulle pagine visitate).",
+              "Attivo su tutto il sito; i cookie non tecnici solo dopo il consenso",
+              "Richiesto per gli strumenti non tecnici",
+            ],
+            [
               "Contenuti incorporati",
               "YouTube (Google Ireland Ltd.)",
               "Riprodurre il video di presentazione, in modalità privacy avanzata (youtube-nocookie.com).",
@@ -233,6 +241,7 @@ export const cookiePage: LegalPageContent = {
         {
           type: "list",
           items: [
+            "Analisi: tramite Google Tag Manager possono essere caricati strumenti di misurazione del traffico. Gli strumenti che installano cookie non tecnici vengono attivati solo dopo il tuo consenso e trattano i dati secondo la propria informativa.",
             "Video: il player YouTube non viene caricato all'apertura della pagina, ma solo quando premi il pulsante play. Da quel momento Google può salvare dati nel tuo browser secondo la propria informativa.",
             "Mappa: il link \"Apri in Google Maps\" porta a Google Maps in una nuova scheda. Sul nostro sito non c'è alcuna mappa incorporata.",
             "Social: le icone di Instagram, Facebook e YouTube sono semplici link. Non usiamo plugin social che trasmettono dati prima del click.",
@@ -276,7 +285,7 @@ export const cookiePage: LegalPageContent = {
       blocks: [
         {
           type: "p",
-          text: "Se in futuro aggiungeremo strumenti di analisi o marketing, aggiorneremo questa pagina e ti chiederemo il consenso con un banner prima di attivarli.",
+          text: "Se aggiungeremo altri strumenti di analisi o marketing dal contenitore di Google Tag Manager, aggiorneremo questa pagina e li attiveremo solo dopo averti chiesto il consenso.",
         },
         { type: "links", items: [{ label: "Leggi anche la privacy policy", href: "/privacy" }] },
       ],

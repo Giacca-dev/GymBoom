@@ -1,7 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Bebas_Neue, Inter } from "next/font/google";
+import { GoogleTagManager } from "@next/third-parties/google";
 import { MotionProvider } from "@/components/providers/MotionProvider";
 import "./globals.css";
+
+// ID di Google Tag Manager (tagmanager.google.com → Amministrazione → Installa Tag Manager)
+const GTM_ID = "GTM-55TWMB34";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -39,6 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="it" className={`${inter.variable} ${bebas.variable} h-full`}>
       <body className="min-h-full flex flex-col">
+        {GTM_ID && <GoogleTagManager gtmId={GTM_ID} />}
         {/* Senza JS i blocchi Reveal resterebbero nello stato iniziale nascosto */}
         <noscript>
           <style>{`[data-reveal]{opacity:1!important;transform:none!important;clip-path:none!important}`}</style>
