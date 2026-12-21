@@ -35,8 +35,8 @@ Thumbs.db
 # chiavi / certificati
 *.pem
 
-# impostazioni locali di Claude Code
-.claude/settings.local.json
+# configurazione Claude Code (solo locale)
+.claude/
 
 # documentazione markdown (tranne il README)
 *.md
